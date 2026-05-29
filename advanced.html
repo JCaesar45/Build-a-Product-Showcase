@@ -1,0 +1,452 @@
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELORA • Curated Essentials</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --deep-black: #0a0a0a;
+      --charcoal: #1a1a1a;
+    }
+
+    * {
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 300ms;
+    }
+
+    body {
+      font-family: 'Inter', system_ui, sans-serif;
+    }
+
+    .heading-font {
+      font-family: 'Playfair Display', sans-serif;
+    }
+
+    .hero-bg {
+      background: linear-gradient(45deg, #0a0a0a 0%, #1a1a1a 100%);
+      background-image: url('https://picsum.photos/id/1015/2000/1200');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    .product-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #111;
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+      opacity: 0;
+      z-index: 1;
+    }
+
+    .product-card:hover::before {
+      opacity: 1;
+    }
+
+    .luxury-glow {
+      box-shadow: 0 0 60px -15px rgb(212 175 55);
+    }
+
+    .filter-btn {
+      position: relative;
+      padding: 12px 32px;
+      border-radius: 9999px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      overflow: hidden;
+    }
+
+    .filter-btn.active {
+      background: #d4af37;
+      color: #0a0a0a;
+      box-shadow: 0 10px 15px -3px rgb(212 175 55 / 0.3);
+    }
+
+    .price-tag {
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(to right, #d4af37, #f5d576);
+      z-index: 50;
+    }
+  </style>
+</head>
+
+<body class="bg-[#0a0a0a] text-white overflow-x-hidden">
+  <!-- Progress Bar -->
+  <div id="progress-bar" class="scroll-progress w-0"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-screen-2xl mx-auto px-8 py-6 flex items-center justify-between">
+      <div class="flex items-center gap-x-3">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center text-black font-bold text-xl">V</div>
+        <span class="heading-font text-3xl tracking-tighter">VELORA</span>
+      </div>
+
+      <div class="flex items-center gap-x-10 text-sm uppercase tracking-widest font-medium">
+        <a href="#" class="hover:text-amber-400">Collections</a>
+        <a href="#" class="hover:text-amber-400">Journal</a>
+        <a href="#" class="hover:text-amber-400">About</a>
+      </div>
+
+      <div class="flex items-center gap-x-6">
+        <button id="cart-btn" class="flex items-center gap-x-2 text-sm hover:text-amber-400">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cart-count" class="text-xs bg-white text-black w-5 h-5 flex items-center justify-center rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-bg h-screen flex items-center relative">
+    <div class="max-w-screen-2xl mx-auto px-8 relative z-10">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur-md px-6 py-2 rounded-3xl text-sm mb-6 border border-white/20">
+          <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+          SPRING 2026 COLLECTION
+        </div>
+
+        <h1 class="heading-font text-7xl md:text-8xl leading-none tracking-tighter mb-6">
+          OBJECTS OF<br>DESIRE
+        </h1>
+
+        <p class="text-xl text-gray-300 max-w-md mb-10">
+          Curated essentials for those who appreciate the extraordinary.
+          Timeless pieces. Impeccable craft.
+        </p>
+
+        <button onclick="document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' })" class="px-10 py-6 bg-white text-black rounded-2xl font-semibold text-lg flex items-center gap-x-3 hover:scale-105 active:scale-95">
+          EXPLORE THE COLLECTION
+          <i class="fa-solid fa-arrow-down"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="absolute bottom-12 left-1/2 flex flex-col items-center">
+      <div class="text-xs tracking-widest mb-3">SCROLL TO DISCOVER</div>
+      <div class="w-px h-16 bg-gradient-to-b from-transparent via-white/40 to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <div class="sticky top-20 z-40 bg-[#0a0a0a]/95 backdrop-blur-2xl border-b border-white/10 py-6">
+    <div class="max-w-screen-2xl mx-auto px-8">
+      <div class="flex flex-wrap gap-4 justify-center" id="filter-buttons">
+        <button onclick="filterProducts()" data-filter="all" class="filter-btn active px-8 py-4 text-sm border border-white/20 hover:border-amber-400">ALL</button>
+        <button onclick="filterProducts('book')" data-filter="book" class="filter-btn px-8 py-4 text-sm border border-white/20 hover:border-amber-400">BOOKS</button>
+        <button onclick="filterProducts('electronics')" data-filter="electronics" class="filter-btn px-8 py-4 text-sm border border-white/20 hover:border-amber-400">ELECTRONICS</button>
+        <button onclick="filterProducts('clothing')" data-filter="clothing" class="filter-btn px-8 py-4 text-sm border border-white/20 hover:border-amber-400">APPAREL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <section id="products-section" class="max-w-screen-2xl mx-auto px-8 py-20">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black border-t border-white/10 py-20">
+    <div class="max-w-screen-2xl mx-auto px-8 text-center">
+      <div class="flex justify-center mb-8">
+        <div class="flex items-center gap-x-3">
+          <div class="w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-yellow-600 flex items-center justify-center text-black font-bold text-xl">V</div>
+          <span class="heading-font text-3xl tracking-tighter">VELORA</span>
+        </div>
+      </div>
+      <p class="text-gray-500 text-sm">© 2026 Velora Studio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#111] shadow-2xl translate-x-full flex flex-col z-50">
+    <div class="p-8 border-b border-white/10 flex items-center justify-between">
+      <h2 class="text-2xl heading-font">Your Collection</h2>
+      <button onclick="closeCart()" class="text-3xl leading-none hover:text-amber-400">×</button>
+    </div>
+
+    <div id="cart-items" class="flex-1 p-8 overflow-auto">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="p-8 border-t border-white/10">
+      <div class="flex justify-between text-lg mb-6">
+        <span>Total</span>
+        <span id="cart-total" class="price-tag">$0.00</span>
+      </div>
+      <button onclick="checkout()" class="w-full py-6 bg-amber-400 hover:bg-amber-300 text-black rounded-2xl font-semibold text-lg">
+        COMPLETE PURCHASE
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Product Data
+    let products = [{
+        type: "book",
+        id: "book-001",
+        price: 24.99,
+        title: "Dune",
+        author: "Frank Herbert",
+        image: "https://picsum.photos/id/201/600/800"
+      },
+      {
+        type: "book",
+        id: "book-002",
+        price: 18.50,
+        title: "The Name of the Wind",
+        author: "Patrick Rothfuss",
+        image: "https://picsum.photos/id/237/600/800"
+      },
+      {
+        type: "electronics",
+        id: "elec-001",
+        price: 899.99,
+        item: "Wireless Headphones",
+        model: "Sony WH-1000XM5",
+        warranty: 2,
+        image: "https://picsum.photos/id/180/600/800"
+      },
+      {
+        type: "electronics",
+        id: "elec-002",
+        price: 1299.00,
+        item: "Smartphone",
+        model: "Galaxy S24 Ultra",
+        warranty: 1,
+        image: "https://picsum.photos/id/201/600/800"
+      },
+      {
+        type: "clothing",
+        id: "cloth-001",
+        price: 65.00,
+        item: "Denim Jacket",
+        brand: "Levi's",
+        size: "M",
+        image: "https://picsum.photos/id/1060/600/800"
+      },
+      {
+        type: "clothing",
+        id: "cloth-002",
+        price: 35.99,
+        item: "Hooded Sweatshirt",
+        brand: "Champion",
+        size: "L",
+        image: "https://picsum.photos/id/106/600/800"
+      }
+    ];
+    let cart = [];
+
+    function renderProduct(product) {
+      let details = "";
+      if (product.type === "book") {
+        details = `Book: ${product.title} by ${product.author}`;
+      } else if (product.type === "electronics") {
+        details = `Electronics: ${product.item} - ${product.model}`;
+        if (product.warranty) {
+          details += ` - Warranty: ${product.warranty} year(s)`;
+        }
+      } else if (product.type === "clothing") {
+        details = `Clothing: ${product.item} by ${product.brand}`;
+        if (product.size) {
+          details += ` - Size ${product.size}`;
+        }
+      }
+      return `
+                <div class="product-card group" data-type="${product.type}" data-id="${product.id}">
+                    <div class="relative">
+                        <img src="${product.image}" class="w-full aspect-[4/5] object-cover" alt="${product.title || product.item}">
+                        <div class="absolute top-6 right-6 bg-black/70 text-xs px-4 py-2 rounded-3xl backdrop-blur-md">
+                            $${product.price.toFixed(2)}
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <div class="text-amber-400 text-xs uppercase tracking-widest mb-2">${product.type}</div>
+                        <div class="text-2xl heading-font leading-tight mb-3">${product.title || product.item}</div>
+                        <div class="text-gray-400 text-sm mb-6">${details}</div>
+                        
+                        <div class="flex gap-4">
+                            <button onclick="addToCart('${product.id}')" 
+                                    class="flex-1 py-4 border border-white/30 hover:border-amber-400 rounded-2xl text-sm font-medium">
+                                ADD TO COLLECTION
+                            </button>
+                            <button onclick="quickView('${product.id}')" 
+                                    class="px-6 border border-white/30 hover:border-amber-400 rounded-2xl">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+    }
+
+    function renderProducts(filteredProducts) {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = filteredProducts.map(p => renderProduct(p)).join('');
+    }
+
+    function filterProducts(type = 'all') {
+      // Update active button
+      document.querySelectorAll('#filter-buttons button').forEach(btn => {
+        if ((type === 'all' && btn.getAttribute('data-filter') === 'all') ||
+          btn.getAttribute('data-filter') === type) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      let filtered = products;
+      if (type !== 'all') {
+        filtered = products.filter(p => p.type === type);
+      }
+      renderProducts(filtered);
+    }
+
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      cart.push(product);
+      updateCartCount();
+      // Toast notification
+      showToast(`${product.title || product.item} added to collection`);
+    }
+
+    function updateCartCount() {
+      document.getElementById('cart-count').textContent = cart.length;
+    }
+
+    function showCart() {
+      const drawer = document.getElementById('cart-drawer');
+      const itemsContainer = document.getElementById('cart-items');
+      let html = '';
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        html += `
+                    <div class="flex gap-6 mb-8">
+                        <img src="${item.image}" class="w-24 h-24 object-cover rounded-2xl">
+                        <div class="flex-1">
+                            <div class="flex justify-between">
+                                <div>
+                                    <div class="font-medium">${item.title || item.item}</div>
+                                    <div class="text-sm text-gray-400">${item.author || item.brand || item.model}</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="price-tag">$${item.price.toFixed(2)}</div>
+                                </div>
+                            </div>
+                            <button onclick="removeFromCart(${index})" 
+                                    class="text-red-400 text-xs mt-4 hover:text-red-300">REMOVE</button>
+                        </div>
+                    </div>
+                `;
+      });
+      if (cart.length === 0) {
+        html = `<div class="text-center py-20 text-gray-400">Your collection is empty</div>`;
+      }
+      itemsContainer.innerHTML = html;
+      document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+      drawer.classList.remove('translate-x-full');
+    }
+
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.add('translate-x-full');
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartCount();
+      showCart();
+    }
+
+    function checkout() {
+      if (cart.length === 0) return;
+      alert("Thank you. This is a demonstration. Your taste is impeccable.");
+      cart = [];
+      updateCartCount();
+      closeCart();
+    }
+
+    function quickView(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      alert(`Quick view: ${product.title || product.item}\nPrice: $${product.price}\n${product.author || product.brand || ''}`);
+    }
+
+    function showToast(message) {
+      const toast = document.createElement('div');
+      toast.style.position = 'fixed';
+      toast.style.bottom = '30px';
+      toast.style.left = '50%';
+      toast.style.transform = 'translateX(-50%)';
+      toast.style.background = '#111';
+      toast.style.color = '#fff';
+      toast.style.padding = '16px 32px';
+      toast.style.borderRadius = '9999px';
+      toast.style.border = '1px solid #d4af37';
+      toast.style.zIndex = '100';
+      toast.style.whiteSpace = 'nowrap';
+      toast.textContent = message;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.transition = 'all 0.4s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateX(-50%) translateY(20px)';
+        setTimeout(() => toast.remove(), 400);
+      }, 2800);
+    }
+    // Scroll Progress
+    function setupScrollProgress() {
+      window.addEventListener('scroll', () => {
+        const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        document.getElementById("progress-bar").style.width = scrolled + "%";
+      });
+    }
+    // Initialize
+    function initialize() {
+      renderProducts(products);
+      setupScrollProgress();
+      updateCartCount();
+      // Make cart button work
+      document.getElementById('cart-btn').addEventListener('click', showCart);
+      // Keyboard escape support
+      document.addEventListener('keydown', (e) => {
+        if (e.key === "Escape") {
+          const drawer = document.getElementById('cart-drawer');
+          if (!drawer.classList.contains('translate-x-full')) {
+            closeCart();
+          }
+        }
+      });
+    }
+    window.onload = initialize;
+  </script>
+</body>
+
+</html>
